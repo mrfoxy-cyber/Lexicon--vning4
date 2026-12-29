@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Följ beläggningen och dagens intäkter på garageplan A. Se de senaste parkeringarna och hantera felanmälningar i SmartParking.">
+    <title>Översikt – SmartParking</title>
+    <!-- Redigera style.css och kör watch.cmd så uppdaterar Tailwind output.css. -->
+    <link rel="stylesheet" href="output.css">
+    <link rel="icon" type="image/svg+xml" href="icons/mascot.svg">
+</head>
+<body>
+    <a href="#oversikt" class="skip-link">Hoppa till innehållet</a>
+
+    <header class="garage-header">
+        <div class="garage-brand">
+            <!-- Garagets lilla maskot -->
+            <img src="icons/mascot.svg" alt="">
+            SmartParking
+            <span class="admin-badge">Admin</span>
+        </div>
+        <div class="garage-location">
+            <img src="icons/location.svg" alt="">
+            Garageplan A
+        </div>
+    </header>
+
+    <!-- På mobilen ligger menyn ovanför innehållet. På större skärmar ligger den till vänster. -->
+    <div class="garage-layout">
+        <nav aria-label="Huvudmeny" class="garage-menu">
+            <a href="#oversikt" aria-current="location" class="menu-link">
+                <img src="icons/overview.svg" alt="">
+                Översikt
+            </a>
+            <a href="#parkeringar" class="menu-link">
+                <img src="icons/parking.svg" alt="">
+                Parkeringar
+            </a>
+            <a href="#fel" class="menu-link">
+                <img src="icons/warning.svg" alt="">
+                Felanmälningar
+            </a>
+        </nav>
+
+        <main id="oversikt" class="garage-main">
+            <div class="garage-heading">
+                <h1>Översikt</h1>
+                <span id="datum" class="garage-note"></span>
+            </div>
+
+            <!-- En kolumn på mobilen och tre från brytpunkten md. Ändra exempelvärdena här. -->
+            <dl class="garage-grid">
+                <div class="stat-card income">
+                    <dt>
+                        Intäkter idag
+                        <img src="icons/income.svg" alt="">
+                    </dt>
+                    <dd>4 500 kr</dd>
+                </div>
+                <div class="stat-card occupancy">
+                    <dt>
+                        Aktuell beläggning
+                        <img src="icons/occupancy.svg" alt="">
+                    </dt>
+                    <dd>87 %</dd>
+                </div>
+                <div class="stat-card issues">
+                    <dt>
+                        Felanmälda rutor
+                        <img src="icons/repair.svg" alt="">
+                    </dt>
+                    <dd class="stat-with-status">
+                        <span id="antal">1</span>
+                        <span id="varning" class="status warning">Åtgärd krävs</span>
+                    </dd>
+                </div>
+            </dl>
+
+            <!-- Kopiera en hel tr för att lägga till en parkering. -->
+            <section id="parkeringar" aria-labelledby="tabellrubrik" class="panel">
+                <h2 id="tabellrubrik" class="panel-heading">Senaste parkeringar</h2>
+                <div class="table-scroll">
+                    <table aria-labelledby="tabellrubrik" class="parking-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Reg.nr</th>
+                                <th scope="col">Incheckad</th>
+                                <th scope="col">Ruta</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">ABC 123</th>
+                                <td>14:22</td>
+                                <td>04</td>
+                                <td><span class="status active">Aktiv</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">XYZ 987</th>
+                                <td>14:05</td>
+                                <td>19</td>
+                                <td><span class="status active">Aktiv</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">KML 442</th>
+                                <td>13:58</td>
+                                <td>12</td>
+                                <td><span class="status ended">Avslutad</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">LZX 757</th>
+                                <td>11:23</td>
+                                <td>11</td>
+                                <td><span class="status active">Aktiv</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">ULL 147</th>
+                                <td>10:57</td>
+                                <td>01</td>
+                                <td><span class="status active">Aktiv</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="fel" aria-labelledby="felrubrik" class="panel p-5">
+                <h2 id="felrubrik" class="mb-4">Felanmälningar</h2>
+                <div id="rapport" class="issue-report">
+                    <p><strong>Ruta 14</strong> Laddstolpe ur funktion (kortslutning)</p>
+                    <button id="atgarda" class="button repair">
+                        Markera som åtgärdad
+                    </button>
+                </div>
+                <p id="resultat" role="status" tabindex="-1" class="issue-result"></p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Webbläsaren hanterar fokus och Escape när dialogrutan är öppen. -->
+    <dialog id="dialog" aria-labelledby="fraga" class="garage-dialog">
+        <h2 id="fraga">Vill du markera ruta 14 som reparerad?</h2>
+        <form method="dialog">
+            <button value="stang" autofocus class="button secondary">Stäng</button>
+            <button value="bekrafta" class="button primary">Bekräfta</button>
+        </form>
+    </dialog>
+
+    <script>
+        document.querySelector("#datum").textContent = new Date().toLocaleDateString("sv-SE", { dateStyle: "long" });
+
+        function visaAktivLank() {
+            const aktuell = location.hash || "#oversikt";
+            for (const lank of document.querySelectorAll("nav a")) {
+                if (lank.hash === aktuell) lank.setAttribute("aria-current", "location");
+                else lank.removeAttribute("aria-current");
+            }
+        }
+        visaAktivLank();
+        window.addEventListener("hashchange", visaAktivLank);
+
+        // Exempeldata återställs när sidan laddas om.
+        const dialog = document.querySelector("#dialog");
+        document.querySelector("#atgarda").addEventListener("click", () => dialog.showModal());
+        dialog.addEventListener("close", () => {
+            if (dialog.returnValue !== "bekrafta") return;
+
+            document.querySelector("#antal").textContent = "0";
+            document.querySelector("#varning").hidden = true;
+            document.querySelector("#rapport").hidden = true;
+            const resultat = document.querySelector("#resultat");
+            resultat.textContent = "Ruta 14 är åtgärdad. Inga öppna felanmälningar.";
+            resultat.focus();
+        });
+    </script>
+</body>
+</html>

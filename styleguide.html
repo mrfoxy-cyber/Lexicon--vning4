@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stilguide – SmartParking</title>
+    <link rel="stylesheet" href="output.css">
+    <link rel="icon" type="image/svg+xml" href="icons/mascot.svg">
+</head>
+<body>
+    <header class="bg-lilac">
+        <div class="guide-header">
+            <a href="index.html" class="garage-brand">
+                <img src="icons/mascot.svg" alt="" class="w-12">
+                SmartParking
+            </a>
+            <a href="style.css" class="guide-source">style.css</a>
+        </div>
+    </header>
+
+    <main class="guide-content">
+        <div>
+            <h1>Stilguide</h1>
+            <p class="mt-2 text-muted">Starta <code>watch.cmd</code>, ändra <code>style.css</code> och ladda om sidan.
+                Guiden och översikten använder samma <code>output.css</code> som Tailwind skapar.</p>
+        </div>
+
+        <section>
+            <h2>Färger och statistikkort</h2>
+            <p class="mt-1 mb-4 garage-note"><code>garage-grid</code> staplar korten på mobilen och visar tre kolumner från
+                brytpunkten <code>md</code>. Klassen <code>stat-card</code> ger korten samma form. Den andra klassen väljer färgerna.</p>
+            <dl class="garage-grid">
+                <div class="stat-card income">
+                    <dt>Intäkter idag <img src="icons/income.svg" alt=""></dt>
+                    <dd>4 500 kr</dd>
+                    <dd class="stat-caption"><code>stat-card income</code></dd>
+                </div>
+                <div class="stat-card occupancy">
+                    <dt>Aktuell beläggning <img src="icons/occupancy.svg" alt=""></dt>
+                    <dd>87 %</dd>
+                    <dd class="stat-caption"><code>stat-card occupancy</code></dd>
+                </div>
+                <div class="stat-card issues">
+                    <dt>Felanmälda rutor <img src="icons/repair.svg" alt=""></dt>
+                    <dd>1</dd>
+                    <dd class="stat-caption"><code>stat-card issues</code></dd>
+                </div>
+            </dl>
+            <details class="mt-4">
+                <summary class="guide-toggle">Visa koden för ett statistikkort</summary>
+                <div class="guide-examples">
+                    <div>
+                        <h3>HTML</h3>
+                        <p class="garage-note">Kopiera kortets <code>div</code> inuti samma <code>dl</code> för att lägga till fler kort.</p>
+                        <pre><code>&lt;dl class="garage-grid"&gt;
+  &lt;div class="stat-card income"&gt;
+    &lt;dt&gt;Intäkter idag&lt;/dt&gt;
+    &lt;dd&gt;4 500 kr&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+                    </div>
+                    <div>
+                        <h3>Tailwind i style.css</h3>
+                        <p class="garage-note">Med <code>@utility</code> skapar du en egen Tailwind-klass. Ändra färgerna i
+                            <code>@theme</code> eller välj ett annat färgpar i <code>.stat-card.income</code>.</p>
+                        <pre><code>@utility garage-grid {
+  @apply grid gap-4 md:grid-cols-3;
+}
+
+.stat-card.income {
+  @apply bg-mint text-pine;
+}</code></pre>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section class="panel space-y-4 p-5">
+            <h2>Var ska stilen ligga?</h2>
+            <div class="guide-examples">
+                <div>
+                    <h3>För alla rubriker av samma typ</h3>
+                    <p class="garage-note">I <code>@layer base</code> får varje <code>&lt;h2&gt;</code> samma storlek och vikt automatiskt.</p>
+                    <pre><code>@layer base {
+  h2 {
+    @apply text-lg font-semibold;
+  }
+}</code></pre>
+                </div>
+                <div>
+                    <h3>För en återanvändbar komponent</h3>
+                    <p class="garage-note">I <code>@layer components</code> samlar <code>@apply</code> flera Tailwind-klasser under ett eget namn.</p>
+                    <pre><code>@layer components {
+  .stat-card {
+    @apply rounded-3xl p-5;
+  }
+}</code></pre>
+                </div>
+            </div>
+            <p class="garage-note"><code>garage-row</code> placerar innehåll på en rad med utrymme mellan delarna.
+                <code>garage-note</code> ger förklarande text den storlek och färg du ser här.</p>
+            <p class="text-sm"><strong>För en enda rubrik</strong> kan du lägga till en klass direkt i HTML.
+                <code>&lt;h2 class="mb-4"&gt;Felanmälningar&lt;/h2&gt;</code> får extra utrymme under sig.</p>
+        </section>
+
+        <section class="panel overflow-hidden">
+            <h2 class="panel-heading">Klasser att återanvända</h2>
+            <table class="parking-table whitespace-normal" aria-label="Exempel och klasser">
+                <thead>
+                    <tr><th scope="col">Exempel</th><th scope="col">Skriv i class</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><a href="index.html#fel" class="button primary">Visa fel</a></th><td><code>button primary</code></td></tr>
+                    <tr><th scope="row"><a href="index.html" class="button secondary">Översikt</a></th><td><code>button secondary</code></td></tr>
+                    <tr><th scope="row"><a href="index.html#fel" class="button repair">Åtgärda</a></th><td><code>button repair</code></td></tr>
+                    <tr><th scope="row"><span class="status active">Aktiv</span></th><td><code>status active</code></td></tr>
+                    <tr><th scope="row"><span class="status ended">Avslutad</span></th><td><code>status ended</code></td></tr>
+                    <tr><th scope="row"><span class="status warning">Åtgärd krävs</span></th><td><code>status warning</code></td></tr>
+                </tbody>
+            </table>
+            <p class="panel-note">Tabellen använder <code>parking-table</code>.
+                Ramen runt den kommer från <code>panel</code>. Menylänkarna i översikten använder <code>menu-link</code>.</p>
+        </section>
+
+        <section class="panel space-y-3 p-5">
+            <h2>Ikoner</h2>
+            <div class="icon-list">
+                <a href="icons/mascot.svg"><img src="icons/mascot.svg" alt="">mascot.svg</a>
+                <a href="icons/location.svg"><img src="icons/location.svg" alt="">location.svg</a>
+                <a href="icons/overview.svg"><img src="icons/overview.svg" alt="">overview.svg</a>
+                <a href="icons/parking.svg"><img src="icons/parking.svg" alt="">parking.svg</a>
+                <a href="icons/warning.svg"><img src="icons/warning.svg" alt="">warning.svg</a>
+                <a href="icons/income.svg"><img src="icons/income.svg" alt="">income.svg</a>
+                <a href="icons/occupancy.svg"><img src="icons/occupancy.svg" alt="">occupancy.svg</a>
+                <a href="icons/repair.svg"><img src="icons/repair.svg" alt="">repair.svg</a>
+            </div>
+            <pre><code>&lt;img src="icons/parking.svg" alt="" class="size-5"&gt; Parkeringar</code></pre>
+            <p class="garage-note">Byt filnamnet för att visa en annan ikon. Ändra storleken med Tailwind och färgen i SVG-filen.
+                Lämna <code>alt=""</code> tomt när texten bredvid redan förklarar vad ikonen betyder.</p>
+        </section>
+
+        <p class="garage-note"><strong>Ny sida?</strong> Spara HTML-filen bredvid <code>index.html</code> och lägg
+            <code>&lt;link rel="stylesheet" href="output.css"&gt;</code> i <code>&lt;head&gt;</code>.
+            Tailwind söker efter klasser i alla HTML-filer i den här mappen.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,309 @@
+@import "tailwindcss" source(none);
+@source "./*.html";
+
+/* Ändra färgerna här. --color-mint ger t.ex. bg-mint, text-mint och border-mint. */
+@theme {
+    /* Bakgrunder och text */
+    --color-page: #fbf8ff;
+    --color-paper: #ffffff;
+    --color-line: #e6deef;
+    --color-ink: #38294b;
+    --color-muted: #645875;
+
+    /* Pasteller och textfärger. Ikonernas färger finns i respektive SVG-fil. */
+    --color-lilac: #e1d4ff;
+    --color-lilac-light: #f3edff;
+    --color-grape: #5d398e;
+    --color-mint: #d3f5e7;
+    --color-pine: #175f50;
+    --color-butter: #fff0bc;
+    --color-honey: #815006;
+    --color-blush: #ffe0e8;
+    --color-candy: #ffb6c8;
+    --color-candy-hover: #ff9db7;
+    --color-cherry: #891c40;
+    --color-pastel-red: #ff9390;
+    --color-pastel-red-hover: #ff7d78;
+    --color-deep-red: #621515;
+    --color-mist: #eeeaf2;
+}
+
+/* Grundstilar gäller automatiskt på alla sidor som använder output.css. */
+@layer base {
+    body {
+        @apply min-h-screen bg-page text-ink;
+    }
+
+    h1 {
+        @apply text-3xl font-bold tracking-tight;
+    }
+
+    h2 {
+        @apply text-lg font-semibold;
+    }
+
+    pre {
+        @apply whitespace-pre-wrap wrap-anywhere rounded-2xl bg-page p-3 text-xs text-grape lg:text-sm;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-grape);
+        outline-offset: 3px;
+    }
+}
+
+/* Egna Tailwind-klasser för layout på båda sidorna. */
+@utility garage-row {
+    @apply flex items-center justify-between;
+}
+
+@utility garage-grid {
+    @apply grid gap-4 md:grid-cols-3;
+}
+
+@utility garage-note {
+    @apply text-sm text-muted;
+}
+
+/* Sidhuvud och navigering */
+@layer components {
+    .skip-link {
+        @apply sr-only focus:not-sr-only;
+    }
+
+    .garage-header {
+        @apply garage-row gap-2 bg-lilac px-4 py-3 text-ink sm:px-7;
+    }
+
+    .garage-brand {
+        @apply flex items-center gap-2 text-lg font-bold tracking-tight;
+    }
+
+    .garage-header .garage-brand {
+        @apply sm:gap-3 sm:text-xl;
+    }
+
+    .garage-header .garage-brand img {
+        @apply size-11 sm:w-14;
+    }
+
+    .admin-badge {
+        @apply hidden rounded-full bg-paper/70 px-3 py-1 text-xs font-semibold tracking-normal text-grape sm:inline;
+    }
+
+    .garage-location {
+        @apply flex items-center gap-1 text-xs font-semibold text-grape sm:gap-2 sm:text-sm;
+    }
+
+    .garage-location img,
+    .menu-link img {
+        @apply size-5;
+    }
+
+    .garage-layout {
+        @apply flex min-h-[calc(100vh-4.25rem)] flex-col lg:flex-row;
+    }
+
+    .garage-menu {
+        @apply flex justify-around gap-1 border-b border-line bg-paper p-2 text-sm font-semibold text-muted;
+        @apply lg:w-60 lg:flex-col lg:justify-start lg:gap-2 lg:border-r lg:border-b-0 lg:px-4 lg:py-8;
+    }
+
+    .menu-link {
+        @apply flex flex-col items-center gap-1 rounded-2xl px-2 py-3 hover:bg-lilac-light;
+        @apply lg:flex-row lg:gap-3 lg:px-4;
+    }
+
+    .menu-link[aria-current="location"] {
+        @apply bg-lilac text-grape;
+    }
+
+    /* Översikt och statistikkort */
+    .garage-main {
+        @apply mx-auto w-full min-w-0 max-w-6xl flex-1 space-y-6 p-4 sm:p-8 lg:p-10;
+    }
+
+    .garage-heading {
+        @apply garage-row flex-wrap gap-2;
+    }
+
+    .stat-card {
+        @apply rounded-3xl p-5;
+    }
+
+    .stat-card.income {
+        @apply bg-mint text-pine;
+    }
+
+    .stat-card.occupancy {
+        @apply bg-butter text-honey;
+    }
+
+    .stat-card.issues {
+        @apply bg-blush text-cherry;
+    }
+
+    .stat-card dt {
+        @apply garage-row gap-1 text-sm font-semibold;
+    }
+
+    .stat-card img {
+        @apply size-10 shrink-0 rounded-full bg-paper/75 p-2;
+    }
+
+    .stat-card dd {
+        @apply mt-2 text-3xl font-bold tracking-tight;
+    }
+
+    .stat-with-status {
+        @apply flex flex-wrap items-center gap-3;
+    }
+
+    /* Paneler och knappar */
+    .panel {
+        @apply scroll-mt-4 rounded-3xl border border-line bg-paper shadow-sm shadow-line;
+    }
+
+    .panel-heading {
+        @apply px-5 py-4;
+    }
+
+    .button {
+        @apply inline-block shrink-0 cursor-pointer rounded-2xl px-4 py-3 text-center text-sm font-semibold;
+    }
+
+    .button.primary {
+        @apply bg-candy font-bold text-cherry hover:bg-candy-hover;
+    }
+
+    .button.secondary {
+        @apply bg-lilac-light text-grape hover:bg-lilac;
+    }
+
+    .button.repair {
+        @apply bg-pastel-red font-bold text-deep-red hover:bg-pastel-red-hover;
+    }
+
+    /* Parkeringstabell */
+    .table-scroll {
+        @apply overflow-x-auto rounded-b-3xl;
+    }
+
+    .parking-table {
+        @apply w-full text-left text-sm whitespace-nowrap text-ink;
+    }
+
+    .parking-table thead {
+        @apply bg-lilac-light text-xs text-grape;
+    }
+
+    .parking-table tbody {
+        @apply divide-y divide-line tabular-nums;
+    }
+
+    /* Alla celler får mer utrymme från brytpunkten sm. */
+    .parking-table th,
+    .parking-table td {
+        @apply px-2 sm:px-5;
+    }
+
+    .parking-table thead th {
+        @apply py-3;
+    }
+
+    .parking-table tbody th {
+        @apply py-3.5 font-semibold;
+    }
+
+    .parking-table tbody tr {
+        @apply hover:bg-page;
+    }
+
+    /* Gemensam form och olika färger för varje status. */
+    .status {
+        @apply rounded-full px-3 py-1 text-xs font-semibold tracking-normal;
+    }
+
+    .status.active {
+        @apply bg-mint text-pine;
+    }
+
+    .status.ended {
+        @apply bg-mist text-muted;
+    }
+
+    .status.warning {
+        @apply bg-pastel-red text-deep-red;
+    }
+
+    /* Felanmälan och bekräftelse */
+    .issue-report {
+        @apply flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    .issue-report strong {
+        @apply mr-2 text-cherry;
+    }
+
+    .issue-result {
+        @apply text-sm font-medium text-pine;
+    }
+
+    .garage-dialog {
+        @apply m-auto w-96 max-w-[90%] rounded-3xl bg-paper p-6 text-ink shadow-xl backdrop:bg-ink/50;
+    }
+
+    .garage-dialog form {
+        @apply mt-6 flex justify-end gap-3;
+    }
+
+    /* Stilguiden */
+    .guide-header {
+        @apply garage-row mx-auto max-w-5xl gap-3 px-4 py-3 sm:px-8;
+    }
+
+    .guide-source {
+        @apply font-mono text-sm text-grape underline underline-offset-4;
+    }
+
+    .guide-content {
+        @apply mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-8;
+    }
+
+    .stat-card .stat-caption {
+        @apply text-sm font-normal tracking-normal;
+    }
+
+    .guide-toggle {
+        @apply mb-3 cursor-pointer text-sm font-semibold text-grape hover:underline;
+    }
+
+    .guide-examples {
+        @apply grid gap-4 sm:grid-cols-2;
+    }
+
+    .guide-examples > div {
+        @apply grid grid-rows-[auto_1fr_auto] gap-2;
+    }
+
+    .guide-examples h3 {
+        @apply font-semibold;
+    }
+
+    .panel-note {
+        @apply garage-note border-t border-line p-5;
+    }
+
+    .icon-list {
+        @apply grid grid-cols-2 sm:grid-cols-4;
+    }
+
+    .icon-list a {
+        @apply flex items-center gap-1 rounded-xl px-1 py-2 text-xs text-grape hover:bg-lilac-light hover:underline;
+        @apply md:gap-2 md:px-2 md:text-sm;
+    }
+
+    .icon-list img {
+        @apply size-5 shrink-0 md:size-6;
+    }
+}
